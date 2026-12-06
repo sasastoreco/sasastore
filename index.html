@@ -996,7 +996,7 @@
                 <button onclick="exportFullBackup()" class="px-4 py-2 rounded-xl bg-ivory border border-warmBorder text-xs font-semibold text-obsidian hover:border-champagne transition">
                   <i class="fa-solid fa-download mr-1"></i> Descargar Respaldo JSON
                 </button>
-                <button onclick="resetDefaultProducts()" class="px-4 py-2 rounded-xl border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50 transition">
+                <button onclick="resetDefaultProducts()" class="px-4 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 transition">
                   Restaurar Catálogo Base
                 </button>
               </div>
@@ -1031,19 +1031,9 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-obsidian/75 mb-1">Categoría *</label>
-            <select id="edit-prod-category" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm bg-white focus:outline-none focus:border-champagne">
-              <option value="Equipos Estéticos">Equipos Estéticos</option>
-              <option value="Cejas">Cejas</option>
-              <option value="Pestañas">Pestañas</option>
-              <option value="Insumos Estéticos">Insumos Estéticos</option>
-              <option value="Peluquería">Peluquería</option>
-              <option value="Fisioterapia">Fisioterapia</option>
-              <option value="Hogar y Tecnología">Hogar y Tecnología</option>
-              <option value="Barbería">Barbería</option>
-              <option value="Uñas">Uñas</option>
-              <option value="Depilación">Depilación</option>
-            </select>
+            <label class="block font-semibold text-obsidian/75 mb-1">Categoría(s) (separadas por coma) *</label>
+            <input type="text" id="edit-prod-category" list="category-suggestions-list" required placeholder="Ej: Cejas, Hogar y tecnologia" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm bg-white focus:outline-none focus:border-champagne" />
+            <datalist id="category-suggestions-list"></datalist>
           </div>
           <div>
             <label class="block font-semibold text-obsidian/75 mb-1">Precio Distribuidor ($) *</label>
@@ -1077,7 +1067,7 @@
 
         <div>
           <label class="block font-semibold text-obsidian/75 mb-1">URL de Imagen o Subir Archivo</label>
-          <input type="text" id="edit-prod-image" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm focus:outline-none focus:border-champagne mb-2" />
+          <input type="text" id="edit-prod-image" placeholder="https://i.postimg.cc/..." class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm focus:outline-none focus:border-champagne mb-2" />
           <input type="file" accept="image/*" onchange="handleProductImageUpload(event)" class="block w-full text-xs text-obsidian/60 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-ivory file:text-obsidian hover:file:bg-softSand" />
         </div>
 
@@ -1171,6 +1161,39 @@
     // =========================================================================
     const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxYYwTJn9bFTXrX9lB2jnnIbY40mDKzUBQkcUKmhA__Tx-xbPVzhICk0-IPI7KoP_80BQ/exec';
 
+    function normalizeCatKey(value) {
+      return String(value || '')
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function parseCategories(categoryValue) {
+      if (Array.isArray(categoryValue)) {
+        return categoryValue
+          .flatMap(item => String(item || '').split(','))
+          .map(c => c.trim())
+          .filter(Boolean);
+      }
+      return String(categoryValue || '')
+        .split(',')
+        .map(c => c.trim())
+        .filter(Boolean);
+    }
+
+    function formatCategoryText(categoryValue) {
+      return parseCategories(categoryValue).join(', ');
+    }
+
+    function productMatchesCategory(product, selectedCategory) {
+      if (!selectedCategory || normalizeCatKey(selectedCategory) === 'todas') return true;
+      const targetKey = normalizeCatKey(selectedCategory);
+      const prodCats = parseCategories(product.category);
+      return prodCats.some(c => normalizeCatKey(c) === targetKey);
+    }
+
     function sendToGoogleSheets(payload) {
       if (!GOOGLE_SHEETS_WEBAPP_URL) return;
       fetch(GOOGLE_SHEETS_WEBAPP_URL, {
@@ -1190,20 +1213,24 @@
         if (data && data.status === 'ok') {
           if (Array.isArray(data.categories) && data.categories.length > 0) {
             const cleanedCats = data.categories.map(c => String(c).trim()).filter(Boolean);
-            CATEGORIES = ['Todas', ...cleanedCats.filter(c => c.toLowerCase() !== 'todas')];
+            CATEGORIES = ['Todas', ...cleanedCats.filter(c => normalizeCatKey(c) !== 'todas')];
           }
           if (Array.isArray(data.products) && data.products.length > 0) {
-            products = data.products.map((p, idx) => ({
-              id: String(p.id || `prod-gs-${idx + 1}`),
-              name: String(p.name || '').trim().toUpperCase(),
-              category: String(p.category || 'General').trim(),
-              price: Number(p.price) || 0,
-              image: String(p.image || '').trim() || `https://placehold.co/600x600/F3EFEA/141414?text=${encodeURIComponent(String(p.name || 'Producto').slice(0, 15))}`,
-              variants: Array.isArray(p.variants) && p.variants.length ? p.variants : ['Estándar'],
-              badge: String(p.badge || '').trim(),
-              inStock: p.inStock !== false,
-              description: String(p.description || '').trim()
-            }));
+            products = data.products.map((p, idx) => {
+              const formattedCat = formatCategoryText(p.category) || 'General';
+              const rawPrice = typeof p.price === 'string' ? Number(p.price.replace(',', '.')) : Number(p.price);
+              return {
+                id: String(p.id || `prod-gs-${idx + 1}`),
+                name: String(p.name || '').trim().toUpperCase(),
+                category: formattedCat,
+                price: Number.isNaN(rawPrice) ? 0 : rawPrice,
+                image: String(p.image || '').trim() || `https://placehold.co/600x600/F3EFEA/141414?text=${encodeURIComponent(String(p.name || 'Producto').slice(0, 15))}`,
+                variants: Array.isArray(p.variants) && p.variants.length ? p.variants : ['Estándar'],
+                badge: String(p.badge || '').trim(),
+                inStock: p.inStock !== false,
+                description: String(p.description || '').trim()
+              };
+            });
           }
           saveAllState();
           renderCategoryControls();
@@ -1484,14 +1511,18 @@
     function renderCategoryControls() {
       const selectEl = document.getElementById('desktop-category-select');
       const pillsEl = document.getElementById('category-pills-container');
-      const prodCatSelect = document.getElementById('edit-prod-category');
+      const datalistEl = document.getElementById('category-suggestions-list');
 
       selectEl.innerHTML = CATEGORIES.map(cat =>
         `<option value="${cat}">${cat === 'Todas' ? 'Todas las categorías' : cat}</option>`
       ).join('');
+      if (CATEGORIES.some(c => normalizeCatKey(c) === normalizeCatKey(currentCategory))) {
+        const matchedCat = CATEGORIES.find(c => normalizeCatKey(c) === normalizeCatKey(currentCategory));
+        selectEl.value = matchedCat || 'Todas';
+      }
 
       pillsEl.innerHTML = CATEGORIES.map(cat => {
-        const isActive = currentCategory === cat;
+        const isActive = normalizeCatKey(currentCategory) === normalizeCatKey(cat);
         return `
           <button onclick="handleCategoryChange('${cat.replace(/'/g, "\\'")}')"
             class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
@@ -1504,16 +1535,20 @@
         `;
       }).join('');
 
-      if (prodCatSelect) {
-        const availableCats = CATEGORIES.filter(c => c !== 'Todas');
-        prodCatSelect.innerHTML = availableCats.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (datalistEl) {
+        const availableCats = CATEGORIES.filter(c => normalizeCatKey(c) !== 'todas');
+        datalistEl.innerHTML = availableCats.map(c => `<option value="${c}"></option>`).join('');
       }
     }
 
     function handleCategoryChange(cat) {
       currentCategory = cat;
-      document.getElementById('desktop-category-select').value = cat;
-      document.getElementById('catalog-heading').textContent = cat === 'Todas' ? 'Todos los Productos' : cat;
+      const selectEl = document.getElementById('desktop-category-select');
+      if (selectEl) {
+        const matched = Array.from(selectEl.options).find(opt => normalizeCatKey(opt.value) === normalizeCatKey(cat));
+        selectEl.value = matched ? matched.value : 'Todas';
+      }
+      document.getElementById('catalog-heading').textContent = normalizeCatKey(cat) === 'todas' ? 'Todos los Productos' : cat;
       renderCategoryControls();
       renderProducts();
     }
@@ -1565,7 +1600,7 @@
       const countLabel = document.getElementById('product-count-label');
 
       let filtered = products.filter(p => {
-        const matchCat = currentCategory === 'Todas' || p.category === currentCategory;
+        const matchCat = productMatchesCategory(p, currentCategory);
         const matchSearch = !currentSearch ||
           p.name.toLowerCase().includes(currentSearch) ||
           p.category.toLowerCase().includes(currentSearch) ||
@@ -1595,6 +1630,7 @@
         const isFav = wishlist.includes(product.id);
         const variants = product.variants && product.variants.length ? product.variants : ['Estándar'];
         const fallbackImg = `https://placehold.co/600x600/F3EFEA/141414?text=${encodeURIComponent(product.name.slice(0, 18))}`;
+        const displayCategories = formatCategoryText(product.category);
 
         return `
           <article class="group bg-white rounded-3xl border border-warmBorder overflow-hidden shadow-card hover:shadow-elegant hover:border-champagne/60 transition-all duration-300 flex flex-col justify-between">
@@ -1626,7 +1662,7 @@
 
               <!-- Info Producto -->
               <div class="p-5 pb-3">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-champagneDark">${product.category}</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-champagneDark">${displayCategories}</span>
                 <h3 onclick="openQuickView('${product.id}')" class="font-serif text-base font-semibold text-obsidian mt-1 line-clamp-2 cursor-pointer hover:text-champagneDark transition">
                   ${product.name}
                 </h3>
@@ -1676,6 +1712,7 @@
 
       const variants = p.variants && p.variants.length ? p.variants : ['Estándar'];
       const fallbackImg = `https://placehold.co/600x600/F3EFEA/141414?text=${encodeURIComponent(p.name.slice(0, 18))}`;
+      const displayCategories = formatCategoryText(p.category);
 
       document.getElementById('quickview-content').innerHTML = `
         <div class="bg-softSand aspect-square md:aspect-auto relative">
@@ -1684,7 +1721,7 @@
         <div class="p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-champagneDark">${p.category}</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-champagneDark">${displayCategories}</span>
               <button onclick="closeQuickView()" class="p-1.5 rounded-full hover:bg-softSand text-obsidian/60">
                 <i class="fa-solid fa-xmark text-lg"></i>
               </button>
@@ -2314,7 +2351,7 @@
               </div>
             </div>
           </td>
-          <td class="py-3.5 px-4 text-obsidian/75 font-medium">${p.category}</td>
+          <td class="py-3.5 px-4 text-obsidian/75 font-medium">${formatCategoryText(p.category)}</td>
           <td class="py-3.5 px-4">
             <div class="flex items-center gap-1">
               <span class="font-bold text-obsidian">$</span>
@@ -2374,7 +2411,7 @@
         titleEl.textContent = 'Editar Producto';
         document.getElementById('edit-prod-id').value = p.id;
         document.getElementById('edit-prod-name').value = p.name;
-        document.getElementById('edit-prod-category').value = p.category;
+        document.getElementById('edit-prod-category').value = formatCategoryText(p.category);
         document.getElementById('edit-prod-price').value = p.price;
         document.getElementById('edit-prod-badge').value = p.badge || '';
         document.getElementById('edit-prod-stock').value = String(p.inStock);
@@ -2412,7 +2449,7 @@
       e.preventDefault();
       const id = document.getElementById('edit-prod-id').value;
       const name = document.getElementById('edit-prod-name').value.trim().toUpperCase();
-      const category = document.getElementById('edit-prod-category').value;
+      const category = formatCategoryText(document.getElementById('edit-prod-category').value);
       const price = parseFloat(document.getElementById('edit-prod-price').value);
       const badge = document.getElementById('edit-prod-badge').value;
       const inStock = document.getElementById('edit-prod-stock').value === 'true';
