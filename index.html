@@ -45,7 +45,6 @@
       color: #141414;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    /* Custom scrollbar elegante */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -109,26 +108,19 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 gap-3">
         
-        <!-- Logo SASA STORE -->
         <a href="#" onclick="resetFilters(event)" class="flex items-center gap-2 shrink-0 group focus:outline-none">
           <div id="header-logo-container" class="flex items-center">
-            <!-- SVG Logo fiel a la imagen subida -->
             <svg class="h-14 sm:h-16 w-auto text-obsidian transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 320 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SASA STORE Logo">
-              <!-- Corazones flotantes sobre los picos de la corona -->
               <path d="M126 30C126 26.8 122 25.5 120.5 28.2C119 25.5 115 26.8 115 30C115 33.8 120.5 37.5 120.5 37.5C120.5 37.5 126 33.8 126 30Z" fill="#141414"/>
               <path d="M165.5 23C165.5 19.8 161.5 18.5 160 21.2C158.5 18.5 154.5 19.8 154.5 23C154.5 26.8 160 30.5 160 30.5C160 30.5 165.5 26.8 165.5 23Z" fill="#141414"/>
               <path d="M205 30C205 26.8 201 25.5 199.5 28.2C198 25.5 194 26.8 194 30C194 33.8 199.5 37.5 199.5 37.5C199.5 37.5 205 33.8 205 30Z" fill="#141414"/>
-              <!-- Corona minimalista dibujada a mano -->
               <path d="M124 43L138 66C141 70 146 69 149 64L160 38L171 64C174 69 179 70 182 66L196 43L184 74C182 78 178 80 173 79C162 77 144 78 124 88" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Tipografía SASA STORE -->
               <text x="160" y="116" text-anchor="middle" fill="#141414" font-family="'Playfair Display', Georgia, serif" font-size="33" font-weight="500" letter-spacing="3.5">SASA STORE</text>
-              <!-- Destello de 4 puntas junto a la E -->
               <path d="M296 112L298.2 118.8L305 121L298.2 123.2L296 130L293.8 123.2L287 121L293.8 118.8L296 112Z" fill="#141414"/>
             </svg>
           </div>
         </a>
 
-        <!-- Buscador Desktop -->
         <div class="hidden md:flex flex-1 max-w-xl mx-4">
           <div class="relative w-full flex items-center bg-ivory border border-warmBorder rounded-full px-4 py-2 focus-within:border-champagne focus-within:ring-2 focus-within:ring-champagne/20 transition">
             <select id="desktop-category-select" onchange="handleCategoryChange(this.value)" class="bg-transparent text-xs font-semibold text-obsidian/80 pr-3 border-r border-warmBorder focus:outline-none cursor-pointer">
@@ -141,9 +133,7 @@
           </div>
         </div>
 
-        <!-- Acciones Header (Contacto, Favoritos, Carrito) -->
         <div class="flex items-center gap-1.5 sm:gap-3">
-          <!-- Teléfonos rápidos -->
           <div class="hidden lg:flex flex-col text-right mr-2">
             <span class="text-[11px] uppercase tracking-wider text-obsidian/50 font-semibold">Pedidos WhatsApp</span>
             <a href="https://wa.me/584125484181" target="_blank" rel="noopener" class="text-xs font-bold text-obsidian hover:text-champagne transition">
@@ -151,13 +141,11 @@
             </a>
           </div>
 
-          <!-- Botón Favoritos -->
           <button onclick="toggleWishlistDrawer()" class="relative p-2.5 rounded-full hover:bg-softSand text-obsidian transition" title="Mis Favoritos">
             <i class="fa-regular fa-heart text-lg"></i>
             <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 bg-champagne text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
           </button>
 
-          <!-- Botón Carrito -->
           <button onclick="toggleCartDrawer()" class="relative flex items-center gap-2 bg-obsidian hover:bg-obsidian/90 text-white px-3.5 sm:px-4 py-2.5 rounded-full text-sm font-medium transition shadow-sm">
             <i class="fa-solid fa-bag-shopping text-champagne"></i>
             <span class="hidden sm:inline">Carrito</span>
@@ -166,7 +154,6 @@
         </div>
       </div>
 
-      <!-- Buscador Móvil -->
       <div class="md:hidden pb-3">
         <div class="flex items-center bg-ivory border border-warmBorder rounded-full px-3.5 py-2 focus-within:border-champagne">
           <i class="fa-solid fa-magnifying-glass text-obsidian/40 text-xs mr-2"></i>
@@ -186,7 +173,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         
-        <!-- Texto Hero -->
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-champagne/15 border border-champagne/30 text-obsidian text-xs font-semibold tracking-wider uppercase">
             <span class="w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
@@ -212,7 +198,6 @@
             </a>
           </div>
 
-          <!-- Mini badges de confianza -->
           <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-obsidian/65 font-medium">
             <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-champagne"></i> Delivery Caracas y Guatire</span>
             <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-champagne"></i> Envíos Nacionales MRW</span>
@@ -220,7 +205,6 @@
           </div>
         </div>
 
-        <!-- Tarjeta Visual Destacada Hero -->
         <div class="lg:col-span-5">
           <div class="relative bg-white p-4 sm:p-5 rounded-3xl border border-warmBorder shadow-elegant">
             <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-softSand">
@@ -230,7 +214,6 @@
                 <p class="font-serif text-xl font-medium">Equipos Profesionales & Insumos</p>
               </div>
             </div>
-            <!-- Floating Price Tag -->
             <div class="mt-4 flex items-center justify-between px-2">
               <div>
                 <p class="text-xs text-obsidian/55">Tarifa única habilitada</p>
@@ -248,7 +231,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- CATEGORÍAS DESTACADAS (CARRUSEL / PILLS INTERACTIVOS)                 -->
+  <!-- CATEGORÍAS DESTACADAS                                                 -->
   <!-- ===================================================================== -->
   <section class="py-8 bg-white border-b border-warmBorder">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -256,20 +239,17 @@
         <h2 class="font-serif text-lg sm:text-xl font-semibold text-obsidian">Explorar por Categoría</h2>
         <button onclick="handleCategoryChange('Todas')" class="text-xs font-semibold text-champagneDark hover:underline">Ver todas</button>
       </div>
-      <div id="category-pills-container" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2">
-        <!-- Se llena dinámicamente con JS -->
-      </div>
+      <div id="category-pills-container" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2"></div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- STRIP DE LOGÍSTICA Y GARANTÍA (CARACAS, GUATIRE Y MRW)                -->
+  <!-- STRIP DE LOGÍSTICA Y GARANTÍA                                         -->
   <!-- ===================================================================== -->
   <section class="py-10 bg-ivory border-b border-warmBorder">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         
-        <!-- Card 1: Delivery Caracas y Guatire -->
         <div class="bg-white p-5 rounded-2xl border border-warmBorder shadow-card flex items-start gap-4 hover:border-champagne/60 transition">
           <div class="w-11 h-11 rounded-xl bg-champagne/15 text-champagneDark flex items-center justify-center shrink-0 text-lg">
             <i class="fa-solid fa-motorcycle"></i>
@@ -282,7 +262,6 @@
           </div>
         </div>
 
-        <!-- Card 2: Envíos por MRW -->
         <div class="bg-white p-5 rounded-2xl border border-warmBorder shadow-card flex items-start gap-4 hover:border-champagne/60 transition">
           <div class="w-11 h-11 rounded-xl bg-champagne/15 text-champagneDark flex items-center justify-center shrink-0 text-lg">
             <i class="fa-solid fa-box-open"></i>
@@ -295,7 +274,6 @@
           </div>
         </div>
 
-        <!-- Card 3: Garantía -->
         <div class="bg-white p-5 rounded-2xl border border-warmBorder shadow-card flex items-start gap-4 hover:border-champagne/60 transition">
           <div class="w-11 h-11 rounded-xl bg-champagne/15 text-champagneDark flex items-center justify-center shrink-0 text-lg">
             <i class="fa-solid fa-shield-halved"></i>
@@ -308,7 +286,6 @@
           </div>
         </div>
 
-        <!-- Card 4: Atención Personalizada -->
         <div class="bg-white p-5 rounded-2xl border border-warmBorder shadow-card flex items-start gap-4 hover:border-champagne/60 transition">
           <div class="w-11 h-11 rounded-xl bg-champagne/15 text-champagneDark flex items-center justify-center shrink-0 text-lg">
             <i class="fa-brands fa-whatsapp"></i>
@@ -326,12 +303,11 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- CATÁLOGO DE PRODUCTOS (SOLO PRECIOS DISTRIBUIDOR)                     -->
+  <!-- CATÁLOGO DE PRODUCTOS (CARGA PROGRESIVA CADA 20 PRODUCTOS)            -->
   <!-- ===================================================================== -->
   <main id="catalogo" class="py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <!-- Header del Catálogo y Filtros -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-champagneDark">Catálogo Actualizado</span>
@@ -352,12 +328,8 @@
         </div>
       </div>
 
-      <!-- Grid de Productos -->
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        <!-- Renderizado dinámico de tarjetas de producto -->
-      </div>
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
 
-      <!-- Estado vacío si no hay resultados -->
       <div id="empty-catalog-state" class="hidden text-center py-16 bg-white rounded-3xl border border-warmBorder">
         <div class="w-16 h-16 rounded-full bg-softSand text-obsidian/40 flex items-center justify-center mx-auto mb-4 text-2xl">
           <i class="fa-solid fa-magnifying-glass"></i>
@@ -366,6 +338,15 @@
         <p class="text-sm text-obsidian/60 mt-1 mb-5">Intenta buscar con otra palabra o explora todas las categorías.</p>
         <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full bg-obsidian text-white text-xs font-semibold hover:bg-obsidian/90 transition">
           Mostrar todo el catálogo
+        </button>
+      </div>
+
+      <!-- Carga progresiva cada 20 productos -->
+      <div id="load-more-container" class="hidden mt-10 flex flex-col items-center gap-2 text-center">
+        <p id="pagination-progress-label" class="text-xs text-obsidian/60 font-medium"></p>
+        <button id="load-more-btn" onclick="loadMoreProducts()" class="px-7 py-3 rounded-full bg-white border border-warmBorder hover:border-champagne text-obsidian font-semibold text-xs shadow-card hover:shadow-elegant transition flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-champagneDark"></i>
+          <span>Cargar 20 productos más</span>
         </button>
       </div>
 
@@ -384,7 +365,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Testimonio 1 -->
         <div class="bg-ivory p-5 rounded-2xl border border-warmBorder flex flex-col justify-between">
           <div>
             <div class="flex text-champagne text-xs mb-3 gap-0.5">
@@ -403,7 +383,6 @@
           </div>
         </div>
 
-        <!-- Testimonio 2 -->
         <div class="bg-ivory p-5 rounded-2xl border border-warmBorder flex flex-col justify-between">
           <div>
             <div class="flex text-champagne text-xs mb-3 gap-0.5">
@@ -422,7 +401,6 @@
           </div>
         </div>
 
-        <!-- Testimonio 3 -->
         <div class="bg-ivory p-5 rounded-2xl border border-warmBorder flex flex-col justify-between">
           <div>
             <div class="flex text-champagne text-xs mb-3 gap-0.5">
@@ -441,7 +419,6 @@
           </div>
         </div>
 
-        <!-- Testimonio 4 -->
         <div class="bg-ivory p-5 rounded-2xl border border-warmBorder flex flex-col justify-between">
           <div>
             <div class="flex text-champagne text-xs mb-3 gap-0.5">
@@ -464,13 +441,12 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER CON ACCESO DISCRETO AL PANEL ADMINISTRADOR                     -->
+  <!-- FOOTER                                                                -->
   <!-- ===================================================================== -->
   <footer class="bg-obsidian text-ivory pt-14 pb-8 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
         
-        <!-- Columna 1: Logo Blanco y Descripción -->
         <div class="space-y-4">
           <div id="footer-logo-container">
             <svg class="h-16 w-auto" viewBox="0 0 320 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SASA STORE Footer Logo">
@@ -487,7 +463,6 @@
           </p>
         </div>
 
-        <!-- Columna 2: Categorías Rápidas -->
         <div>
           <h4 class="font-serif text-base font-semibold text-white mb-4">Categorías</h4>
           <ul class="space-y-2 text-xs text-white/70">
@@ -499,7 +474,6 @@
           </ul>
         </div>
 
-        <!-- Columna 3: Envíos y Logística -->
         <div>
           <h4 class="font-serif text-base font-semibold text-white mb-4">Envíos y Entregas</h4>
           <ul class="space-y-2.5 text-xs text-white/70">
@@ -518,7 +492,6 @@
           </ul>
         </div>
 
-        <!-- Columna 4: Contacto Directo -->
         <div>
           <h4 class="font-serif text-base font-semibold text-white mb-4">Contáctanos</h4>
           <div class="space-y-3 text-xs">
@@ -547,12 +520,10 @@
         </div>
       </div>
 
-      <!-- Copyright + Disparador Discreto del Panel Admin -->
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
         <p>© 2026 SASA STORE. Todos los derechos reservados.</p>
         <div class="flex items-center gap-3">
           <span>Precios Distribuidor • Venezuela</span>
-          <!-- Botón discreto de acceso administrativo -->
           <button onclick="openAdminLoginModal()" title="Acceso Administrativo" class="text-white/25 hover:text-champagne transition p-1.5 rounded-full focus:outline-none">
             <i class="fa-solid fa-lock text-[11px]"></i>
           </button>
@@ -561,7 +532,6 @@
     </div>
   </footer>
 
-  <!-- Botón Flotante WhatsApp -->
   <a href="https://wa.me/584125484181?text=Hola%20SASA%20STORE,%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-30 w-13 h-13 p-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105" aria-label="Chat WhatsApp">
     <i class="fa-brands fa-whatsapp text-2xl"></i>
   </a>
@@ -572,7 +542,6 @@
   <div id="cart-drawer-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-obsidian/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
   <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     
-    <!-- Drawer Header -->
     <div class="px-5 py-4 border-b border-warmBorder flex items-center justify-between bg-ivory">
       <div class="flex items-center gap-2.5">
         <i class="fa-solid fa-bag-shopping text-champagne text-lg"></i>
@@ -583,13 +552,9 @@
       </button>
     </div>
 
-    <!-- Lista de items y Formulario Checkout -->
     <div class="flex-1 overflow-y-auto p-5 space-y-6">
-      <div id="cart-items-container" class="space-y-3">
-        <!-- Items renderizados dinámicamente -->
-      </div>
+      <div id="cart-items-container" class="space-y-3"></div>
 
-      <!-- Formulario de Datos para el Pedido -->
       <div id="checkout-form-section" class="hidden pt-4 border-t border-warmBorder space-y-3.5">
         <h4 class="font-serif text-base font-semibold text-obsidian flex items-center gap-2">
           <span class="w-5 h-5 rounded-full bg-obsidian text-champagne text-xs flex items-center justify-center font-sans">1</span>
@@ -633,7 +598,6 @@
       </div>
     </div>
 
-    <!-- Footer Resumen y Botones WhatsApp -->
     <div id="cart-footer" class="hidden p-5 border-t border-warmBorder bg-ivory space-y-3">
       <div class="space-y-1.5 text-xs">
         <div class="flex justify-between text-obsidian/70">
@@ -663,7 +627,7 @@
   </aside>
 
   <!-- ===================================================================== -->
-  <!-- DRAWER: FAVORITOS (WISHLIST)                                          -->
+  <!-- DRAWER: FAVORITOS                                                     -->
   <!-- ===================================================================== -->
   <div id="wishlist-drawer-backdrop" onclick="toggleWishlistDrawer()" class="fixed inset-0 bg-obsidian/50 backdrop-blur-xs z-50 hidden"></div>
   <aside id="wishlist-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
@@ -676,9 +640,7 @@
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
     </div>
-    <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
-      <!-- Renderizado dinámico -->
-    </div>
+    <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
   </aside>
 
   <!-- ===================================================================== -->
@@ -686,14 +648,12 @@
   <!-- ===================================================================== -->
   <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/60 backdrop-blur-xs">
     <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-warmBorder animate-fade-in">
-      <div id="quickview-content" class="grid grid-cols-1 md:grid-cols-2">
-        <!-- Contenido dinámico -->
-      </div>
+      <div id="quickview-content" class="grid grid-cols-1 md:grid-cols-2"></div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: POP-UP DE BIENVENIDA PARA CLIENTES (ESTILO CHIC / ESTÉTICO)    -->
+  <!-- MODAL: POP-UP DE BIENVENIDA PARA CLIENTES                              -->
   <!-- ===================================================================== -->
   <div id="welcome-popup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/70 backdrop-blur-xs">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-champagne/40 text-center relative animate-fade-in">
@@ -779,11 +739,10 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- PANEL ADMINISTRADOR COMPLETO (VENTAS DIARIAS/MENSUALES + PRODUCTOS)   -->
+  <!-- PANEL ADMINISTRADOR COMPLETO                                          -->
   <!-- ===================================================================== -->
   <div id="admin-panel-overlay" class="fixed inset-0 z-50 hidden bg-ivory overflow-y-auto">
     
-    <!-- Topbar Admin -->
     <div class="sticky top-0 z-20 bg-obsidian text-white px-4 sm:px-8 py-4 shadow-md">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -808,7 +767,6 @@
         </div>
       </div>
 
-      <!-- Pestañas de Navegación Admin -->
       <div class="max-w-7xl mx-auto mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-white/10 pt-3">
         <button id="tab-btn-sales" onclick="switchAdminTab('sales')" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-obsidian transition">
           <i class="fa-solid fa-chart-line mr-1.5"></i>Reportes de Ventas (Diario / Mensual)
@@ -822,15 +780,11 @@
       </div>
     </div>
 
-    <!-- Contenido Admin -->
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8">
 
-      <!-- =============================================================== -->
-      <!-- TAB 1: REPORTES DE VENTAS DIARIAS Y MENSUALES                   -->
-      <!-- =============================================================== -->
+      <!-- TAB 1: REPORTES DE VENTAS -->
       <div id="admin-tab-sales" class="space-y-6 animate-fade-in">
         
-        <!-- Controles de Fecha y Acciones Rápidas -->
         <div class="bg-white p-5 rounded-2xl border border-warmBorder shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-4">
             <div>
@@ -855,7 +809,6 @@
           </div>
         </div>
 
-        <!-- KPIs Principales (Diario, Mensual, Ticket Promedio, Top Producto) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="bg-white p-5 rounded-2xl border border-warmBorder shadow-card">
             <div class="flex items-center justify-between">
@@ -894,9 +847,7 @@
           </div>
         </div>
 
-        <!-- Gráfico Mensual + Desglose por Zonas/Métodos -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Gráfico de Barras Diario del Mes -->
           <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-warmBorder shadow-card">
             <div class="flex items-center justify-between mb-4">
               <div>
@@ -904,9 +855,7 @@
                 <p class="text-xs text-obsidian/55">Ingresos diarios en USD ($) a lo largo del mes seleccionado</p>
               </div>
             </div>
-            <div id="monthly-bar-chart" class="h-52 flex items-end gap-1.5 pt-6 pb-2 px-2 border-b border-warmBorder overflow-x-auto">
-              <!-- Barras generadas con JS -->
-            </div>
+            <div id="monthly-bar-chart" class="h-52 flex items-end gap-1.5 pt-6 pb-2 px-2 border-b border-warmBorder overflow-x-auto"></div>
             <div class="flex justify-between text-[10px] text-obsidian/45 mt-2 px-2">
               <span>Día 1</span>
               <span>Día 10</span>
@@ -915,14 +864,11 @@
             </div>
           </div>
 
-          <!-- Resumen Logístico del Mes -->
           <div class="bg-white p-6 rounded-2xl border border-warmBorder shadow-card flex flex-col justify-between">
             <div>
               <h3 class="font-serif text-lg font-semibold text-obsidian mb-1">Desglose por Entrega</h3>
               <p class="text-xs text-obsidian/55 mb-4">Distribución de pedidos del mes</p>
-              <div id="delivery-breakdown-list" class="space-y-3">
-                <!-- Generado dinámicamente -->
-              </div>
+              <div id="delivery-breakdown-list" class="space-y-3"></div>
             </div>
             <div class="mt-6 pt-4 border-t border-warmBorder">
               <button onclick="clearDemoSales()" class="w-full py-2 px-3 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold transition">
@@ -932,7 +878,6 @@
           </div>
         </div>
 
-        <!-- Tabla Detallada de Ventas -->
         <div class="bg-white rounded-2xl border border-warmBorder shadow-card overflow-hidden">
           <div class="p-5 border-b border-warmBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -959,20 +904,15 @@
                   <th class="py-3.5 px-4 text-right">Acción</th>
                 </tr>
               </thead>
-              <tbody id="sales-table-body" class="divide-y divide-warmBorder text-xs">
-                <!-- Filas dinámicas -->
-              </tbody>
+              <tbody id="sales-table-body" class="divide-y divide-warmBorder text-xs"></tbody>
             </table>
           </div>
         </div>
 
       </div>
 
-      <!-- =============================================================== -->
-      <!-- TAB 2: GESTIÓN DE PRODUCTOS Y PRECIOS DISTRIBUIDOR              -->
-      <!-- =============================================================== -->
+      <!-- TAB 2: GESTIÓN DE PRODUCTOS -->
       <div id="admin-tab-products" class="hidden space-y-6 animate-fade-in">
-        
         <div class="bg-white p-5 rounded-2xl border border-warmBorder shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 class="font-serif text-xl font-semibold text-obsidian">Catálogo y Precios Distribuidor</h3>
@@ -997,29 +937,20 @@
                   <th class="py-3.5 px-4 text-right">Acciones</th>
                 </tr>
               </thead>
-              <tbody id="admin-products-table-body" class="divide-y divide-warmBorder text-xs">
-                <!-- Filas dinámicas -->
-              </tbody>
+              <tbody id="admin-products-table-body" class="divide-y divide-warmBorder text-xs"></tbody>
             </table>
           </div>
         </div>
-
       </div>
 
-      <!-- =============================================================== -->
-      <!-- TAB 3: CONFIGURACIÓN DE TIENDA Y LOGO                           -->
-      <!-- =============================================================== -->
+      <!-- TAB 3: CONFIGURACIÓN DE TIENDA Y LOGO -->
       <div id="admin-tab-settings" class="hidden space-y-6 animate-fade-in">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          <!-- Personalización de Logo -->
           <div class="bg-white p-6 rounded-2xl border border-warmBorder shadow-card space-y-4">
             <h3 class="font-serif text-lg font-semibold text-obsidian">Logotipo de SASA STORE</h3>
             <p class="text-xs text-obsidian/60">Por defecto se muestra el logotipo vectorial elegante con corona y corazones. Si deseas subir tu imagen JPG/PNG, cárgala aquí:</p>
             
-            <div class="p-4 rounded-xl bg-ivory border border-warmBorder flex items-center justify-center min-h-[110px]" id="settings-logo-preview">
-              <!-- Preview del logo -->
-            </div>
+            <div class="p-4 rounded-xl bg-ivory border border-warmBorder flex items-center justify-center min-h-[110px]" id="settings-logo-preview"></div>
 
             <div class="flex flex-col sm:flex-row gap-2.5">
               <label class="flex-1 cursor-pointer py-2.5 px-4 rounded-xl bg-obsidian text-white text-xs font-semibold text-center hover:bg-obsidian/90 transition">
@@ -1032,7 +963,6 @@
             </div>
           </div>
 
-          <!-- Seguridad y Respaldo -->
           <div class="bg-white p-6 rounded-2xl border border-warmBorder shadow-card space-y-4">
             <h3 class="font-serif text-lg font-semibold text-obsidian">Seguridad y Respaldo</h3>
             <div>
@@ -1058,7 +988,6 @@
               </div>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -1141,7 +1070,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: REGISTRAR VENTA MANUAL (PARA VENTAS POR DM/INSTAGRAM/LOCAL)    -->
+  <!-- MODAL: REGISTRAR VENTA MANUAL                                         -->
   <!-- ===================================================================== -->
   <div id="manual-sale-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/70 backdrop-blur-xs">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-warmBorder animate-fade-in">
@@ -1204,18 +1133,19 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TOAST NOTIFICATION (MENSAJE FLOTANTE ELEGANTE)                        -->
+  <!-- TOAST NOTIFICATION                                                    -->
   <!-- ===================================================================== -->
   <div id="toast-container" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2"></div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: LÓGICA DE TIENDA, CARRITO, ADMIN Y GOOGLE SHEETS          -->
+  <!-- JAVASCRIPT                                                            -->
   <!-- ===================================================================== -->
   <script>
-    // =========================================================================
-    // 0. CONEXIÓN CON GOOGLE APPS SCRIPT (FUENTE CENTRALIZADA DESDE ADMIN)
-    // =========================================================================
     const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxYYwTJn9bFTXrX9lB2jnnIbY40mDKzUBQkcUKmhA__Tx-xbPVzhICk0-IPI7KoP_80BQ/exec';
+    const PRODUCTS_PER_PAGE = 20;
+    const ADMIN_WHATSAPP_ALERT_NUMBER = '584125484181';
+
+    let visibleProductsCount = PRODUCTS_PER_PAGE;
 
     function normalizeCatKey(value) {
       return String(value || '')
@@ -1271,6 +1201,26 @@
       modal.classList.remove('flex');
     }
 
+    function buildSaleNotificationMessage(sale, sourceLabel = 'Venta') {
+      return (
+        `🔔 *ALERTA DE VENTA — SASA STORE (${sourceLabel})*\n` +
+        `*ID:* ${sale.id} | *Fecha:* ${sale.date}\n` +
+        `*Cliente:* ${sale.customer} (${sale.phone || 'Sin teléfono'})\n` +
+        `*Productos:* ${sale.itemsSummary}\n` +
+        `*Entrega:* ${sale.delivery || 'No especificada'} | *Pago:* ${sale.payment || 'No especificado'}\n` +
+        `*Total:* $${Number(sale.total).toFixed(2)} | *Estado:* ${sale.status || 'Registrada'}`
+      );
+    }
+
+    function notifyAdminSaleWhatsApp(sale, sourceLabel = 'Venta', openWindow = false) {
+      const msg = buildSaleNotificationMessage(sale, sourceLabel);
+      const waUrl = `https://wa.me/${ADMIN_WHATSAPP_ALERT_NUMBER}?text=${encodeURIComponent(msg)}`;
+      if (openWindow) {
+        window.open(waUrl, '_blank', 'noopener');
+      }
+      return waUrl;
+    }
+
     function sendToGoogleSheets(payload) {
       if (!GOOGLE_SHEETS_WEBAPP_URL) return;
       fetch(GOOGLE_SHEETS_WEBAPP_URL, {
@@ -1309,6 +1259,7 @@
               };
             });
           }
+          visibleProductsCount = PRODUCTS_PER_PAGE;
           saveAllState();
           renderCategoryControls();
           renderProducts();
@@ -1321,9 +1272,6 @@
       }
     }
 
-    // =========================================================================
-    // 1. CATÁLOGO BASE (PRECIOS EXCLUSIVOS DE DISTRIBUIDOR)
-    // =========================================================================
     const DEFAULT_PRODUCTS = [
       {
         id: 'prod-1',
@@ -1473,9 +1421,6 @@
       'Depilación'
     ];
 
-    // =========================================================================
-    // 2. ESTADO DE LA APLICACIÓN Y PERSISTENCIA EN LOCALSTORAGE
-    // =========================================================================
     let products = JSON.parse(localStorage.getItem('sasastore_products')) || DEFAULT_PRODUCTS;
     let cart = JSON.parse(localStorage.getItem('sasastore_cart')) || [];
     let wishlist = JSON.parse(localStorage.getItem('sasastore_wishlist')) || [];
@@ -1489,7 +1434,6 @@
     let currentSearch = '';
     let currentSort = 'featured';
 
-    // Generar ventas iniciales de ejemplo para que el dueño visualice los reportes diarios/mensuales de inmediato
     function generateInitialDemoSales() {
       const today = new Date();
       const yyyy = today.getFullYear();
@@ -1557,9 +1501,6 @@
       localStorage.setItem('sasastore_settings', JSON.stringify(settings));
     }
 
-    // =========================================================================
-    // 3. INICIALIZACIÓN Y RENDERIZADO DE TIENDA
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       applyCustomLogoIfSet();
       renderCategoryControls();
@@ -1569,7 +1510,6 @@
       syncWithGoogleSheets(false);
       setTimeout(openWelcomePopup, 600);
 
-      // Inicializar fechas en el panel administrador
       const today = new Date();
       const yyyy = today.getFullYear();
       const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -1577,7 +1517,6 @@
       document.getElementById('report-day-picker').value = `${yyyy}-${mm}-${dd}`;
       document.getElementById('report-month-picker').value = `${yyyy}-${mm}`;
 
-      // Atajo de teclado Ctrl+Shift+A o Alt+A para abrir Admin
       document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') || (e.altKey && e.key.toLowerCase() === 'a')) {
           e.preventDefault();
@@ -1621,6 +1560,7 @@
 
     function handleCategoryChange(cat) {
       currentCategory = cat;
+      visibleProductsCount = PRODUCTS_PER_PAGE;
       const selectEl = document.getElementById('desktop-category-select');
       if (selectEl) {
         const matched = Array.from(selectEl.options).find(opt => normalizeCatKey(opt.value) === normalizeCatKey(cat));
@@ -1633,6 +1573,7 @@
 
     function handleSearch(query) {
       currentSearch = query.trim().toLowerCase();
+      visibleProductsCount = PRODUCTS_PER_PAGE;
       const desktopInput = document.getElementById('desktop-search-input');
       const mobileInput = document.getElementById('mobile-search-input');
       if (desktopInput.value !== query) desktopInput.value = query;
@@ -1651,6 +1592,7 @@
 
     function handleSort(sortVal) {
       currentSort = sortVal;
+      visibleProductsCount = PRODUCTS_PER_PAGE;
       renderProducts();
     }
 
@@ -1659,11 +1601,17 @@
       currentCategory = 'Todas';
       currentSearch = '';
       currentSort = 'featured';
+      visibleProductsCount = PRODUCTS_PER_PAGE;
       document.getElementById('desktop-search-input').value = '';
       document.getElementById('mobile-search-input').value = '';
       document.getElementById('sort-select').value = 'featured';
       document.getElementById('catalog-heading').textContent = 'Todos los Productos';
       renderCategoryControls();
+      renderProducts();
+    }
+
+    function loadMoreProducts() {
+      visibleProductsCount += PRODUCTS_PER_PAGE;
       renderProducts();
     }
 
@@ -1676,6 +1624,9 @@
       const grid = document.getElementById('products-grid');
       const emptyState = document.getElementById('empty-catalog-state');
       const countLabel = document.getElementById('product-count-label');
+      const loadMoreContainer = document.getElementById('load-more-container');
+      const progressLabel = document.getElementById('pagination-progress-label');
+      const loadMoreBtn = document.getElementById('load-more-btn');
 
       let filtered = products.filter(p => {
         const matchCat = productMatchesCategory(p, currentCategory);
@@ -1694,17 +1645,39 @@
         filtered.sort((a, b) => a.name.localeCompare(b.name));
       }
 
-      countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'producto' : 'productos'}`;
+      const totalFiltered = filtered.length;
+      const visibleList = filtered.slice(0, visibleProductsCount);
 
-      if (filtered.length === 0) {
+      countLabel.textContent = totalFiltered > visibleList.length
+        ? `Mostrando ${visibleList.length} de ${totalFiltered} productos`
+        : `${totalFiltered} ${totalFiltered === 1 ? 'producto' : 'productos'}`;
+
+      if (totalFiltered === 0) {
         grid.innerHTML = '';
         emptyState.classList.remove('hidden');
+        if (loadMoreContainer) loadMoreContainer.classList.add('hidden');
         return;
       }
 
       emptyState.classList.add('hidden');
 
-      grid.innerHTML = filtered.map(product => {
+      if (loadMoreContainer) {
+        if (visibleList.length < totalFiltered) {
+          const remaining = totalFiltered - visibleList.length;
+          const nextBatch = Math.min(PRODUCTS_PER_PAGE, remaining);
+          loadMoreContainer.classList.remove('hidden');
+          if (progressLabel) {
+            progressLabel.textContent = `Mostrando ${visibleList.length} de ${totalFiltered} productos`;
+          }
+          if (loadMoreBtn) {
+            loadMoreBtn.innerHTML = `<i class="fa-solid fa-layer-group text-champagneDark"></i><span>Cargar ${nextBatch} productos más</span>`;
+          }
+        } else {
+          loadMoreContainer.classList.add('hidden');
+        }
+      }
+
+      grid.innerHTML = visibleList.map(product => {
         const isFav = wishlist.includes(product.id);
         const variants = product.variants && product.variants.length ? product.variants : ['Estándar'];
         const fallbackImg = `https://placehold.co/600x600/F3EFEA/141414?text=${encodeURIComponent(product.name.slice(0, 18))}`;
@@ -1713,19 +1686,16 @@
         return `
           <article class="group bg-white rounded-3xl border border-warmBorder overflow-hidden shadow-card hover:shadow-elegant hover:border-champagne/60 transition-all duration-300 flex flex-col justify-between">
             <div>
-              <!-- Imagen y Badges -->
               <div class="relative aspect-square bg-softSand overflow-hidden">
                 <img src="${product.image || fallbackImg}" alt="${product.name}" loading="lazy"
                   onerror="this.onerror=null;this.src='${fallbackImg}';"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${!product.inStock ? 'opacity-50 grayscale' : ''}" />
 
-                <!-- Badges superiores -->
                 <div class="absolute top-3 left-3 flex flex-col gap-1.5">
                   ${product.badge ? `<span class="px-3 py-1 rounded-full bg-obsidian text-champagne text-[10px] font-bold uppercase tracking-wider shadow-xs">${product.badge}</span>` : ''}
                   ${!product.inStock ? `<span class="px-3 py-1 rounded-full bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider">Agotado</span>` : ''}
                 </div>
 
-                <!-- Botones Flotantes (Favorito y Vista Rápida) -->
                 <div class="absolute top-3 right-3 flex flex-col gap-2">
                   <button onclick="toggleWishlist('${product.id}')" aria-label="Favorito"
                     class="w-9 h-9 rounded-full bg-white/90 backdrop-blur-xs shadow-sm flex items-center justify-center transition hover:scale-105 ${isFav ? 'text-red-500' : 'text-obsidian/70 hover:text-obsidian'}">
@@ -1738,14 +1708,12 @@
                 </div>
               </div>
 
-              <!-- Info Producto -->
               <div class="p-5 pb-3">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-champagneDark">${displayCategories}</span>
                 <h3 onclick="openQuickView('${product.id}')" class="font-serif text-base font-semibold text-obsidian mt-1 line-clamp-2 cursor-pointer hover:text-champagneDark transition">
                   ${product.name}
                 </h3>
 
-                <!-- Selector de Variante -->
                 <div class="mt-3">
                   <label class="text-[10px] uppercase tracking-wider text-obsidian/50 font-semibold block mb-1">Opción / Variante:</label>
                   <select id="variant-select-${product.id}" class="w-full bg-ivory border border-warmBorder rounded-xl px-3 py-1.5 text-xs font-medium text-obsidian focus:outline-none focus:border-champagne">
@@ -1755,7 +1723,6 @@
               </div>
             </div>
 
-            <!-- Precio Distribuidor y Botón Carrito -->
             <div class="px-5 pb-5 pt-2">
               <div class="flex items-center justify-between mb-3 pt-2 border-t border-warmBorder/70">
                 <div>
@@ -1781,9 +1748,6 @@
       }).join('');
     }
 
-    // =========================================================================
-    // 4. VISTA RÁPIDA Y FAVORITOS
-    // =========================================================================
     function openQuickView(productId) {
       const p = products.find(item => item.id === productId);
       if (!p) return;
@@ -1909,9 +1873,6 @@
       }
     }
 
-    // =========================================================================
-    // 5. CARRITO DE COMPRAS Y ENVÍO DE PEDIDO A WHATSAPP + REGISTRO DE VENTA
-    // =========================================================================
     function addToCart(productId, explicitVariant = null) {
       const product = products.find(p => p.id === productId);
       if (!product || !product.inStock) return;
@@ -2049,7 +2010,6 @@
       const shippingFee = parseFloat(deliverySelect.options[deliverySelect.selectedIndex].getAttribute('data-fee') || '0');
       const total = subtotal + shippingFee;
 
-      // Registrar automáticamente la venta en el sistema de reportes del administrador y Google Sheets
       const today = new Date();
       const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
       const orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -2074,7 +2034,6 @@
         ...newSale
       });
 
-      // Construir mensaje formatado para WhatsApp
       let msg = `👑 *NUEVO PEDIDO — SASA STORE*\n`;
       msg += `*Pedido:* ${orderId}\n`;
       msg += `----------------------------------\n`;
@@ -2094,7 +2053,6 @@
       msg += `*TOTAL ESTIMADO:* $${total.toFixed(2)}\n\n`;
       msg += `¡Hola SASA STORE! Envío mi pedido para confirmar disponibilidad y datos de pago.`;
 
-      // Vaciar carrito y guardar venta
       cart = [];
       saveAllState();
       updateCartUI();
@@ -2105,9 +2063,6 @@
       window.open(waUrl, '_blank');
     }
 
-    // =========================================================================
-    // 6. PANEL ADMINISTRADOR OCULTO (VENTAS DIARIAS/MENSUALES + PRODUCTOS)
-    // =========================================================================
     function openAdminLoginModal() {
       document.getElementById('admin-pin-input').value = '';
       document.getElementById('admin-login-error').classList.add('hidden');
@@ -2162,10 +2117,9 @@
       if (tabName === 'settings') renderSettingsPreview();
     }
 
-    // --- REPORTES DIARIOS Y MENSUALES ---
     function renderSalesDashboard() {
-      const selectedDay = document.getElementById('report-day-picker').value; // YYYY-MM-DD
-      const selectedMonth = document.getElementById('report-month-picker').value; // YYYY-MM
+      const selectedDay = document.getElementById('report-day-picker').value;
+      const selectedMonth = document.getElementById('report-month-picker').value;
       const scope = document.getElementById('sales-filter-scope').value;
 
       const validSales = sales.filter(s => s.status !== 'Cancelado');
@@ -2184,7 +2138,6 @@
 
       document.getElementById('kpi-avg-ticket').textContent = `$${avgTicket.toFixed(2)}`;
 
-      // Producto más vendido del mes
       const productCounts = {};
       monthlySales.forEach(s => {
         products.forEach(p => {
@@ -2197,10 +2150,8 @@
       document.getElementById('kpi-top-product').textContent = topEntry ? topEntry[0] : 'Sin ventas aún';
       document.getElementById('kpi-top-product-qty').textContent = topEntry ? `Presente en ${topEntry[1]} pedidos` : 'Registra o recibe pedidos';
 
-      // Gráfico de barras diario para el mes seleccionado
       renderMonthlyBarChart(selectedMonth, monthlySales);
 
-      // Desglose por método de entrega
       const deliveryMap = {};
       monthlySales.forEach(s => {
         const key = s.delivery || 'Otro';
@@ -2227,7 +2178,6 @@
         }).join('');
       }
 
-      // Tabla de historial de ventas
       let tableSales = sales;
       if (scope === 'month') tableSales = sales.filter(s => s.date.startsWith(selectedMonth));
       if (scope === 'day') tableSales = sales.filter(s => s.date === selectedDay);
@@ -2385,7 +2335,8 @@
       saveAllState();
       closeManualSaleModal();
       renderSalesDashboard();
-      showToast('Venta registrada exitosamente en el reporte y Google Sheets');
+      notifyAdminSaleWhatsApp(manualSale, 'Manual', true);
+      showToast('Venta registrada en reporte, Google Sheets y WhatsApp');
     }
 
     function exportSalesCSV() {
@@ -2415,7 +2366,6 @@
       document.body.removeChild(link);
     }
 
-    // --- GESTIÓN DE PRODUCTOS (CRUD + EDICIÓN RÁPIDA DE PRECIOS + GOOGLE SHEETS) ---
     function renderAdminProductsTable() {
       const tbody = document.getElementById('admin-products-table-body');
       tbody.innerHTML = products.map(p => `
@@ -2577,7 +2527,6 @@
       showToast('Producto eliminado del catálogo y Google Sheets');
     }
 
-    // --- CONFIGURACIÓN DE LOGO Y PIN ---
     function handleLogoUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -2634,6 +2583,7 @@
 
     function resetDefaultProducts() {
       products = [...DEFAULT_PRODUCTS];
+      visibleProductsCount = PRODUCTS_PER_PAGE;
       saveAllState();
       renderAdminProductsTable();
       renderProducts();
@@ -2651,9 +2601,6 @@
       document.body.removeChild(a);
     }
 
-    // =========================================================================
-    // 7. UTILIDAD DE NOTIFICACIONES TOAST
-    // =========================================================================
     function showToast(message) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
